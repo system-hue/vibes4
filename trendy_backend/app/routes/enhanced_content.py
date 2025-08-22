@@ -9,9 +9,9 @@ from sqlalchemy import desc, func
 from pydantic import BaseModel
 from typing import List, Optional
 
-from app.db.database import get_db
+from app.database import get_db
 from app.models.enhanced_post import Music, Movie, FootballMatch
-from app.auth.jwt import get_current_user
+from app.auth.middleware import get_current_user
 
 router = APIRouter(prefix="/content", tags=["enhanced-content"])
 
@@ -206,7 +206,7 @@ async def search_movies(
             for m in movies
         ],
         "count": len(movies)
-    ]
+    }
 
 @router.get("/football/matches")
 async def get_football_matches(
