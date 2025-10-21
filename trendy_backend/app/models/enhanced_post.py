@@ -36,9 +36,10 @@ class EnhancedPost(Base):
 
 class PostAnalytics(Base):
     __tablename__ = "post_analytics"
-    
+
     id = Column(Integer, primary_key=True, index=True)
     post_id = Column(Integer, ForeignKey("posts.id"), nullable=False)
+    date = Column(DateTime(timezone=True), nullable=False, index=True)
     views = Column(Integer, default=0)
     likes = Column(Integer, default=0)
     comments = Column(Integer, default=0)
@@ -48,15 +49,21 @@ class PostAnalytics(Base):
     reach = Column(Integer, default=0)
     impressions = Column(Integer, default=0)
     unique_viewers = Column(Integer, default=0)
+    avg_watch_time = Column(Float, default=0.0)  # For video content
+    completion_rate = Column(Float, default=0.0)  # For video content
+    virality_score = Column(Float, default=0.0)
+    momentum_score = Column(Float, default=0.0)
+    freshness_score = Column(Float, default=0.0)
+    trending_potential = Column(Float, default=0.0)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-    
+
     # Relationships
     post = relationship("Post", back_populates="analytics")
 
 class TrendingAlgorithm(Base):
     __tablename__ = "trending_algorithms"
-    
+
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), unique=True)
     description = Column(Text)
@@ -67,6 +74,13 @@ class TrendingAlgorithm(Base):
     weight_shares = Column(Float, default=0.2)
     weight_views = Column(Float, default=0.2)
     weight_recency = Column(Float, default=0.1)
+    weight_engagement_rate = Column(Float, default=0.15)
+    weight_velocity = Column(Float, default=0.25)
+    weight_freshness = Column(Float, default=0.1)
+    weight_virality = Column(Float, default=0.2)
+    decay_factor = Column(Float, default=0.95)  # Daily decay factor
+    minimum_threshold = Column(Float, default=10.0)  # Minimum score to be considered trending
+    time_window_hours = Column(Integer, default=24)  # Analysis time window
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
